@@ -12,7 +12,7 @@
 | Phiên bản | v0.1 |
 | Ngày cập nhật | 30/12/2026 |
 | Trạng thái | Draft – chờ review |
-| Baseline chính sách | PMP-56 v0.7 (PR #20, chưa merge). Đề bài ghi v0.5 |
+| Baseline chính sách | PMP-56 v0.7 (đã merge; Approved for PoC; G0 chưa Passed) |
 
 Tài liệu đặc tả nhu cầu ở góc nhìn người dùng. Các DEC ở trạng thái **Approved for PoC**. Chưa có chức năng nào được lập trình hoặc kiểm thử runtime theo tài liệu này.
 
@@ -28,8 +28,8 @@ Tài liệu đặc tả nhu cầu ở góc nhìn người dùng. Các DEC ở tr
 
 | Tài liệu | Nội dung sở hữu |
 |---|---|
-| PMP-20 (PR #50, v1.2) | Quy tắc nghiệp vụ SIG-BR-04 |
-| PMP-37 (PR #29, v0.6, đang review) | Đặc tả chi tiết: FR, BRR, AF/EX, AC cục bộ |
+| PMP-20 (v1.3) | Quy tắc nghiệp vụ SIG-BR-04 |
+| PMP-37 (v0.7) | Đặc tả chi tiết: FR, BRR, AF/EX, AC cục bộ |
 | PMP-26 (tài liệu này) | Actor, user story, kết quả người dùng thấy, truy vết |
 
 ## 3. Actor và quyền (DEC-08)
@@ -174,7 +174,7 @@ BRR-xx là viết gọn của SIG-G0-BRR-xx. Mã US-05-xx là mã cục bộ c�
 | Hủy nháp: PMP-37 (mục 5.3, 7.3) ghi Revoked; PMP-20 ghi Cancelled. REQUIREMENTS mục 4 không nêu Cancelled | Cancelled | Reviewer |
 | PMP-37 BRR-05-09, FR-05-09, AC-05-20 ghi Draft/Sent, mục 4.3 và 5.5 gồm cả Signing | Cho thu hồi khi Signing (DEC-06) | Reviewer |
 | PMP-37 mục 4.4 gộp hết hạn lời mời vào Expire, mục 7.2 tách riêng | Chỉ hạn hồ sơ tạo Expired | Reviewer |
-| PMP-37 (v0.5) và PMP-20 (v0.6) còn ghi Adopted for PoC | Theo v0.7: Approved for PoC | Owner các tài liệu |
+| PMP-20 v1.3 còn ghi Adopted for PoC, khác trạng thái trong PMP-56 v0.7 | Giữ PMP-56 v0.7 làm baseline Approved for PoC; yêu cầu đồng bộ PMP-20 | Owner PMP-20, Reviewer |
 | REQUIREMENTS mục 9 yêu cầu chủ nghiệp vụ phê duyệt; PMP-56 v0.7 coi phê duyệt nội bộ là đủ cho PoC | Chỉ áp dụng trong phạm vi PoC, không coi là chủ nghiệp vụ đã duyệt | Leader |
 | Phiên bản baseline: đề ghi v0.5 | Dùng v0.7 | Leader |
 | Độ dài, danh mục lý do; OTP riêng cho từ chối; nhắc hạn, mức gia hạn tối đa, timezone | Pending | Nhóm, khi thiết kế |
@@ -184,8 +184,8 @@ BRR-xx là viết gọn của SIG-G0-BRR-xx. Mã US-05-xx là mã cục bộ c�
 
 - `Odoo/Sign/REQUIREMENTS.md`: mục 3–6, 8, 9, 12. SHA-256 `8d4c67ab8dafb5f62385b768fa4f2eb9be7f14d68517eeb399818211550f665d` (khớp SRC-01 của PMP-56).
 - PMP-56 v0.7: DEC-02, 04–09; BRR-08, 11, 25–31.
-- PMP-20 v1.2 (PR #50).
-- PMP-37 v0.6 (PR #29, đang review).
+- PMP-20 v1.3.
+- PMP-37 v0.7.
 
 ## 12. Change Log
 
