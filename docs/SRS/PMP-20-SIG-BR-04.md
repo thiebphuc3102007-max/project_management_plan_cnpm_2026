@@ -9,8 +9,8 @@
 | Owner luồng (MF-05) | Nguyễn Huỳnh Thiên Phúc |
 | Reviewer | Nguyễn Quốc Tuấn |
 | Tích hợp | Leader |
-| Phiên bản | v1.4 |
-| Ngày cập nhật | 02/01/2027 |
+| Phiên bản | v1.5 |
+| Ngày cập nhật | 03/01/2027 |
 | Trạng thái | Draft – chờ review |
 | Baseline chính sách | PMP-56 v0.7, bản trên main ngày 30/12/2026 (thống nhất nội bộ nhóm; G0 chưa Passed) |
 
@@ -44,9 +44,9 @@ Tài liệu ở cấp nghiệp vụ. Các DEC ở trạng thái **Adopted for Po
 | Tiêu chí | Reject | Expire | Revoke |
 |---|---|---|---|
 | Bản chất | Người ký bác bỏ | Đến hạn hồ sơ | Người có quyền rút hồ sơ chưa hoàn tất |
-| Tác nhân | Signer đúng lượt, đủ xác minh | Hệ thống | Requester sở hữu hoặc Manager được phân quyền |
+| Tác nhân | Signer đúng lượt; áp dụng điều kiện xác minh riêng cho người nội bộ và người bên ngoài | Hệ thống | Requester sở hữu hoặc Manager được phân quyền |
 | Trạng thái nguồn | Waiting, Signing | Waiting, Signing | Waiting, Signing |
-| Điều kiện | Đúng lượt, đúng phiên bản, lời mời còn hiệu lực | Đến hạn hồ sơ (mặc định 30 ngày từ phát hành, tính cả gia hạn hợp lệ) | Hồ sơ chưa Completed |
+| Điều kiện | Đúng lượt, đúng phiên bản. Người nội bộ phải đăng nhập Odoo và có quyền hợp lệ, không cần OTP bổ sung khi Từ chối. Người bên ngoài phải có lời mời hợp lệ và kết quả xác minh OTP còn hiệu lực theo DEC-02, DEC-06. | Đến hạn hồ sơ (mặc định 30 ngày từ phát hành, tính cả gia hạn hợp lệ) | Hồ sơ chưa Completed |
 | Lý do | Bắt buộc | Hệ thống ghi nguyên nhân hết hạn | Bắt buộc |
 | Lượt đã ký | Giữ nguyên | Giữ nguyên | Giữ nguyên |
 | Lượt chưa hoàn thành | Chặn | Chặn | Chặn |
@@ -125,7 +125,7 @@ Giao dịch hợp lệ commit đầu tiên chi phối; giao dịch sau phải ki
 
 | Mã | Ngoại lệ | Xử lý | BRR |
 |---|---|---|---|
-| RJ-01 | Từ chối sai lượt hoặc chưa xác minh | Chặn | 30 |
+| RJ-01 | Từ chối sai lượt hoặc sai phiên bản; người nội bộ chưa đăng nhập hoặc không đủ quyền; người bên ngoài không có lời mời hợp lệ hoặc kết quả xác minh OTP không còn hiệu lực, không gắn đúng lượt | Chặn | 08, 09, 13, 25, 30 |
 | RJ-02 | Từ chối thiếu lý do | Không ghi nhận | 25 |
 | EP-01 | Lời mời hết hạn, hồ sơ còn hạn | Chặn lời mời đó; cấp lại | 08, 11 |
 | EP-02 | Gia hạn sau khi hồ sơ đã Expired | Từ chối; tạo hồ sơ mới | 25, 28 |
@@ -178,7 +178,8 @@ Mã `05-xx` dưới đây là mã cục bộ của PMP-37 (`SIG-BRR-05-xx`, `SIG
 
 - Hủy nháp (Cancelled), thu hồi ở Waiting/Signing và hết hạn theo hạn hồ sơ đã thống nhất với PMP-37 v0.7.
 - PMP-26 (PR #52): đang chờ review, đối chiếu lại sau khi duyệt.
-- Độ dài, danh mục lý do từ chối; OTP riêng cho từ chối; giới hạn cấp lại; nhắc hạn, mức gia hạn tối đa, timezone: chờ chủ nghiệp vụ.
+- Độ dài và danh mục lý do từ chối; giới hạn cấp lại; nhắc hạn, mức gia hạn tối đa, timezone: chờ chủ nghiệp vụ.
+- Không yêu cầu OTP bổ sung riêng cho thao tác Reject. Người bên ngoài vẫn phải có kết quả xác minh OTP còn hiệu lực theo DEC-02, DEC-06.
 - Giới hạn retry, đối soát và kiểm thử race: thực hiện ở giai đoạn triển khai.
 - Lưu chứng cứ pháp lý dài hạn: Deferred.
 
@@ -200,3 +201,4 @@ Mã `05-xx` dưới đây là mã cục bộ của PMP-37 (`SIG-BRR-05-xx`, `SIG
 | v1.2 | 29/12/2026 | Nguyễn Huỳnh Thiên Phúc | Đối chiếu PMP-37 v0.6, bổ sung mã truy vết, thông báo và các điểm khác biệt |
 | v1.3 | 31/12/2026 | Nguyễn Huỳnh Thiên Phúc | Bỏ trạng thái Waiting/Sent, bổ sung điều kiện Completed (DEC-07), đồng bộ PMP-37 v0.7 và PMP-56 mới nhất; cập nhật sơ đồ |
 | v1.4 | 02/01/2027 | Nguyễn Huỳnh Thiên Phúc | Đồng bộ BRR-25 với PMP-56 DEC-06, bổ sung rõ trường hợp hủy nháp |
+| v1.5 | 03/01/2027 | Nguyễn Huỳnh Thiên Phúc | Làm rõ điều kiện Reject cho người nội bộ và bên ngoài; cập nhật ngoại lệ RJ-01 và phân biệt OTP xác minh với OTP bổ sung riêng cho Reject |
