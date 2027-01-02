@@ -99,13 +99,13 @@
 | Chủ đề | Quy tắc baseline áp dụng | Nguồn PMP-56 |
 |---|---|---|
 | Phương thức ký | Ký ảnh có xác thực OTP qua SMS hoặc Email cho cả người nội bộ và bên ngoài. Không tự chuyển kênh xác thực. Không gọi ký ảnh OTP là chữ ký số. | DEC-01, DEC-10 |
-| Xác minh Người nội bộ | Đăng nhập tài khoản Odoo, kiểm tra ACL/Record rules và đúng lượt ký; bắt buộc xác thực OTP khi thực hiện ký. | DEC-01, DEC-02 |
-| Xác minh Người bên ngoài | Lời mời gắn với hồ sơ, phiên bản, người ký. Phải xác minh theo DEC-02 và đáp ứng OTP khi ký theo DEC-01. **Thiết kế chi tiết số lần OTP riêng khi truy cập và khi ký chưa chốt**. | DEC-01, DEC-02 |
-| Quy tắc Từ chối | Từ chối phải **đúng người, đúng quyền, đúng lượt và đủ mức xác minh**. **Không yêu cầu nhập trường ký ảnh**. **Bắt buộc ghi lý do theo DEC-06**. **Khi từ chối, người ký phải đáp ứng mức xác minh hiện hành theo DEC-02; không tự đặt thêm một OTP riêng cho thao tác từ chối. Danh mục và độ dài lý do chưa chốt**. | DEC-02, DEC-06 |
+| Xác minh Người nội bộ | Người ký phải đăng nhập tài khoản Odoo, được kiểm tra ACL/Record rules và đúng người, đúng phiên bản, đúng lượt. Khi Đồng ý/ký ảnh phải xác thực OTP theo DEC-01. Khi Từ chối, áp dụng mức xác minh hiện hành theo DEC-02 và DEC-06; không tự đặt thêm OTP riêng cho thao tác Từ chối. | DEC-01, DEC-02, DEC-06 |
+| Xác minh Người bên ngoài | Người ký phải có lời mời hợp lệ gắn với đúng hồ sơ, phiên bản và danh tính người ký; phải đáp ứng mức xác minh hiện hành theo DEC-02. Khi Đồng ý/ký ảnh, thực hiện OTP theo DEC-01. Khi Từ chối, phải đáp ứng mức xác minh theo DEC-02 và DEC-06; không tự đặt thêm OTP riêng cho thao tác Từ chối. **Thiết kế chi tiết số lần OTP riêng khi truy cập và khi ký vẫn Pending**. | DEC-01, DEC-02, DEC-06 |
+| Quy tắc Từ chối | Từ chối phải đúng người, đúng quyền, đúng lượt và đủ mức xác minh theo DEC-02, DEC-06. Người nội bộ phải đăng nhập Odoo và vượt qua kiểm tra quyền; người bên ngoài phải có lời mời hợp lệ và đáp ứng xác minh hiện hành. Không yêu cầu trường ký ảnh hoặc tự đặt thêm OTP riêng cho thao tác Từ chối. Bắt buộc ghi lý do; danh mục và độ dài lý do vẫn Pending. | DEC-02, DEC-06 |
 | Tham số OTP | Hiệu lực 5 phút; tối đa 5 lần sai; gửi lại cách tối thiểu 60 giây. **Không áp dụng tham số này cho việc gửi lại lời mời**. **Chính sách khóa/reset & giới hạn resend lời mời giữ Pending**. | DEC-02, DEC-04, DEC-05 |
 | Thứ tự ký | Tuyến ký tuần tự 100%. Lượt sau chỉ mở khi lượt trước hoàn thành hợp lệ. | DEC-03 |
-| Thời hạn độc lập | Lời mời mặc định 7 ngày; hồ sơ mặc định 30 ngày từ khi phát hành; OTP 5 phút. Ba đồng hồ thời hạn được quản lý riêng, nhưng lời mời không được có hiệu lực vượt quá hạn hồ sơ. Gia hạn hồ sơ phải thực hiện trước khi hết hạn bởi người có quyền và ghi audit. | DEC-04 |
-| Cấp lại & Đổi nội dung | Cấp lại lời mời vô hiệu token cũ. Đổi nội dung tài liệu phải tạo hồ sơ/phiên bản mới và lời mời mới, không đè lịch sử. | DEC-05 |
+| Thời hạn độc lập | Thời hạn lời mời mặc định 7 ngày và thời hạn hồ sơ mặc định 30 ngày từ khi phát hành; cả hai là giá trị mặc định có thể cấu hình. Hệ thống áp dụng thời hạn thực tế theo cấu hình có hiệu lực. Lời mời không được có hiệu lực vượt quá thời hạn còn lại của hồ sơ. OTP có thời hạn riêng 5 phút. Gia hạn hồ sơ phải thực hiện trước khi hết hạn bởi người có quyền và ghi audit. | DEC-04 |
+| Cấp lại & Đổi nội dung | Cấp lại lời mời vô hiệu token cũ. Khi thay đổi nội dung tài liệu đã phát hành, phải tạo phiên bản tài liệu mới và hồ sơ thay thế tương ứng, sau đó phát hành lời mời mới gắn với phiên bản/hồ sơ mới. Không ghi đè hoặc tái sử dụng lịch sử, quyết định và chứng cứ của phiên bản cũ. | DEC-05 |
 | Xử lý đồng thời | Giao dịch hợp lệ commit đầu tiên quyết định trạng thái (First-Valid-Commit). Yêu cầu đến sau phải kiểm tra lại trạng thái; nếu kết quả chưa rõ thì đối soát, không tự gửi lại gây trùng. | DEC-09 |
 
 ### 5.0. Phạm vi sử dụng lại xác minh và quyền xem (DEC-02, DEC-04, DEC-08)
@@ -117,9 +117,9 @@
 - Việc tách phiên xem tối đa 30 phút khỏi hiệu lực xác minh quyết định là đề xuất chờ xác nhận, không phải quy tắc đã chốt.
 
 ### 5.1. Phân biệt độc lập các loại thời hạn (DEC-04)
-1. **OTP hết hạn (5 phút):** Chỉ làm mã OTP đó mất hiệu lực, không làm lời mời hay hồ sơ bị hết hạn. Người ký có thể yêu cầu gửi lại OTP mới (sau tối thiểu 60 giây).
-2. **Lời mời hết hạn (mặc định 7 ngày, không vượt hạn hồ sơ):** Chặn liên kết/token cũ. Nếu hồ sơ còn hiệu lực, Requester sở hữu hồ sơ hoặc Manager được phân quyền có thể cấp lại lời mời theo DEC-05; token cũ bị vô hiệu.
-3. **Hồ sơ hết hạn (30 ngày từ phát hành):** Toàn bộ hồ sơ chuyển sang trạng thái `Expired`. Không thể tiếp tục ký hay cấp lại lời mời để hồi sinh hồ sơ hết hạn.
+1. **OTP hết hạn (mặc định 5 phút theo baseline):** Chỉ làm mã OTP đó mất hiệu lực, không làm lời mời hay hồ sơ bị hết hạn. Người ký có thể yêu cầu gửi lại OTP mới sau tối thiểu 60 giây.
+2. **Lời mời hết hạn (mặc định 7 ngày, có thể cấu hình):** Thời điểm hết hạn thực tế theo cấu hình có hiệu lực và không được vượt quá thời hạn còn lại của hồ sơ. Khi hết hạn, token cũ bị chặn. Nếu hồ sơ còn hiệu lực, Requester sở hữu hồ sơ hoặc Manager được phân quyền có thể cấp lại lời mời theo DEC-05.
+3. **Hồ sơ hết hạn (mặc định 30 ngày từ phát hành, có thể cấu hình):** Khi đến thời điểm hết hạn thực tế theo cấu hình có hiệu lực, toàn bộ hồ sơ chuyển sang trạng thái `Expired`. Không thể tiếp tục ký hay cấp lại lời mời để hồi sinh hồ sơ đã hết hạn.
 
 ### 5.2. Ranh giới xác thực và pháp lý (DEC-01, DEC-10)
 - Xác thực OTP chỉ chứng minh người thao tác kiểm soát được kênh liên lạc (SMS/Email) tại thời điểm xác minh; không thay thế KYC hay chứng minh danh tính pháp lý.
@@ -168,7 +168,7 @@ flowchart TD
 | Mã | Quy tắc nghiệp vụ | Nguồn PMP-56 | Tiêu chí kiểm tra cấp nghiệp vụ |
 |---|---|---|---|
 | **SIG-G0-BRR-07** | Chỉ phát hành lời mời khi hồ sơ đủ dữ liệu bắt buộc, phát hành đúng quyền (Requester/Manager) và đã cấu hình kênh xác minh. | REQ MF-02; DEC-02, 08 | Thiếu dữ liệu bắt buộc hoặc không đúng quyền thì hệ thống không phát hành lời mời, hồ sơ giữ nguyên trạng thái Nháp. |
-| **SIG-G0-BRR-08** | Lời mời ký phải có thời hạn hiệu lực (mặc định 7 ngày), không được vượt quá thời hạn chung của hồ sơ (30 ngày). | REQ MF-02, CORE-02; DEC-04 | Lời mời quá 7 ngày bị chặn truy cập. **Các tham số 5 phút / 60s của OTP không áp dụng cho thời hạn lời mời**. |
+| **SIG-G0-BRR-08** | Lời mời ký phải có thời hạn hiệu lực; 7 ngày là giá trị mặc định có thể cấu hình. Thời hạn thực tế theo cấu hình có hiệu lực và không được vượt quá thời hạn còn lại của hồ sơ; 30 ngày là thời hạn hồ sơ mặc định có thể cấu hình. | REQ MF-02, CORE-02; DEC-04 | Khi hết thời hạn thực tế của lời mời, token bị chặn truy cập. **Các tham số 5 phút / 60s của OTP không áp dụng cho thời hạn lời mời**. |
 | **SIG-G0-BRR-09** | Người bên ngoài có URL lời mời không thể thực hiện thao tác nếu chưa vượt qua bước xác minh danh tính theo DEC-02. | REQ AC-02; DEC-02, DEC-08 | Người dùng mở URL nhưng không xác minh được OTP thì không được xem tài liệu hay thực hiện quyết định. **Thiết kế chi tiết số lần OTP riêng khi xem và khi ký chưa chốt**. |
 | **SIG-G0-BRR-10** | Xác minh OTP có thời hạn 5 phút, tối đa 5 lần nhập sai và gửi lại cách tối thiểu 60 giây. | REQ MF-02; DEC-02, DEC-04 | Nhập sai lần thứ 5 thì mã OTP bị hủy. **Chính sách khóa/reset tài khoản/phiên sau khi sai 5 lần giữ Pending**. |
 | **SIG-G0-BRR-11** | Token hết hạn, đã sử dụng hoặc bị vô hiệu không thể dùng để ký lại. Mọi secret (OTP, Token) tuyệt đối không ghi vào log. | REQ CORE-02; DEC-04, DEC-05 | Sử dụng lại token cũ bị máy chủ từ chối. Log hệ thống không chứa mã OTP hay secret token. |
@@ -191,11 +191,11 @@ flowchart TD
 | Mã | Tình huống ngoại lệ | Quy tắc liên quan | Xử lý nghiệp vụ mong đợi | Tiêu chí kiểm tra |
 |---|---|---|---|---|
 | **EX-01** | URL lời mời bị lộ cho người không liên quan | BRR-09, BRR-12 | Chặn truy cập nếu không vượt qua xác minh OTP. Requester có thể cấp lại lời mời để vô hiệu token cũ. | Người có URL nhưng không kiểm soát kênh SMS/Email OTP không thể xem hay ký tài liệu. |
-| **EX-02** | Lời mời hết hạn 7 ngày nhưng hồ sơ còn hạn | BRR-08, BRR-11 | Chặn token cũ. Nếu hồ sơ chưa quá 30 ngày, Requester/Manager có thể cấp lại lời mời mới. | Lời mời cũ quá 7 ngày không thể dùng; hồ sơ không tự động chuyển Expired. |
-| **EX-03** | Hồ sơ hết hạn 30 ngày từ khi phát hành | BRR-11, BRR-13 | Máy chủ chuyển hồ sơ sang `Expired`, chặn mọi lượt ký còn lại, bảo toàn lịch sử đã ký. | Không thể ký hay cấp lại lời mời để hồi sinh hồ sơ đã Expired. |
+| **EX-02** | Lời mời hết thời hạn thực tế theo cấu hình (mặc định 7 ngày) nhưng hồ sơ còn hạn | BRR-08, BRR-11 | Chặn token cũ. Nếu hồ sơ vẫn còn hiệu lực theo thời hạn thực tế của hồ sơ, Requester sở hữu hồ sơ hoặc Manager được phân quyền có thể cấp lại lời mời mới. | Token hết hạn theo cấu hình không thể dùng lại; hồ sơ không tự động chuyển Expired chỉ vì lời mời hết hạn. |
+| **EX-03** | Hồ sơ hết thời hạn thực tế theo cấu hình (mặc định 30 ngày từ khi phát hành) | BRR-11, BRR-13 | Máy chủ chuyển hồ sơ sang `Expired`, chặn mọi lượt ký còn lại và bảo toàn lịch sử đã ký. | Không thể ký hay cấp lại lời mời để hồi sinh hồ sơ đã `Expired`. |
 | **EX-04** | Nhập sai OTP đủ 5 lần hoặc OTP quá 5 phút | BRR-10 | Mã OTP cũ mất hiệu lực theo baseline. Việc cấp mã mới phải tuân thủ khoảng cách tối thiểu 60s; không tự quy định khóa/reset phiên. | Mã OTP cũ/quá hạn bị từ chối. **Chính sách khóa phiên sau 5 lần sai giữ Pending**. |
 | **EX-05** | Thao tác không đúng lượt ký tuần tự | BRR-13 | Máy chủ từ chối ghi nhận quyết định. | Signer ở lượt 2 bấm ký bị chặn khi Signer ở lượt 1 chưa hoàn tất. |
-| **EX-06** | Checksum tài liệu thay đổi so với bản phát hành | BRR-14, BRR-15 | Chặn toàn bộ thao tác ký trên bản cũ. Yêu cầu tạo hồ sơ/phiên bản mới. | Quyết định trên phiên bản cũ bị máy chủ từ chối lập tức. |
+| **EX-06** | Checksum tài liệu thay đổi so với bản phát hành | BRR-14, BRR-15 | Chặn toàn bộ thao tác ký trên bản cũ. Phải tạo phiên bản tài liệu mới và hồ sơ thay thế tương ứng; phát hành lời mời mới gắn với hồ sơ/phiên bản mới. Giữ nguyên lịch sử và chứng cứ của hồ sơ cũ. | Quyết định trên phiên bản cũ bị máy chủ từ chối; lời mời cũ không được dùng để ký phiên bản mới. |
 | **EX-07** | Yêu cầu ký bị gửi trùng lặp (Duplicate Request) | BRR-16 (DEC-09) | Trả về kết quả đã ghi nhận trước đó, không tạo thêm lượt ký hay mở trùng lượt kế tiếp. | Chỉ có đúng 1 bản ghi Signed được lưu trữ. |
 | **EX-08** | Kết quả giao dịch chưa rõ do sự cố mạng | BRR-17 | Giữ nguyên trạng thái chờ đối soát, không báo ký thành công khi chưa commit DB. | Không mở lượt ký tiếp theo khi giao dịch trước chưa xác nhận. |
 | **EX-09** | Xung đột đồng thời giữa Ký, Từ chối, Thu hồi / Hết hạn | BRR-16, BRR-29 (DEC-09; tham chiếu chéo MF-05) | Giao dịch hợp lệ commit đầu tiên chi phối trạng thái; giao dịch cạnh tranh phải kiểm tra lại quyền, trạng thái và phiên bản. Nếu ký commit trước nhưng hồ sơ vẫn Signing, Revoke hợp lệ tiếp theo vẫn có thể xảy ra theo DEC-06 và phải bảo toàn lượt đã ký; nếu hồ sơ đã Completed thì không được Revoke. | Không phát sinh trạng thái mâu thuẫn dữ liệu. |
